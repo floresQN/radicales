@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radicales chinos 部首</title>
+<style>
+:root{--bg:#f6f3ee;--pn:#fff;--tx:#222;--mu:#777;--ln:#d8d2c8;--ac:#b3261e;--ink:#111;--ok:#2e8b57;--rv:#e08a00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17171a;--pn:#222226;--tx:#eee;--mu:#999;--ln:#3a3a40;--ac:#ff6b5e;--ink:#f4f4f4}}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overscroll-behavior:none}
+body{display:flex;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select{font:inherit;color:var(--tx);background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:10px 14px;min-height:46px}
+button:active{background:var(--ln)}
+#side{width:250px;display:flex;flex-direction:column;border-right:1px solid var(--ln);background:var(--pn)}
+#side.hide{display:none}
+#fl{padding:8px;display:flex;flex-direction:column;gap:6px}
+#grid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px;align-content:start}
+#grid div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:24px;border:2px solid var(--ln);border-radius:8px;font-family:"KaiTi","STKaiti","Noto Serif SC","Noto Sans SC",serif}
+#grid .ok{border-color:var(--ok)}#grid .rv{border-color:var(--rv)}#grid .cur{background:var(--ac);color:#fff;border-color:var(--ac)}
+#main{flex:1;display:flex;flex-direction:column;min-width:0;padding:10px;gap:8px}
+#top{display:flex;align-items:center;gap:12px}
+#big{font-size:60px;line-height:1;min-width:80px;text-align:center;font-family:"KaiTi","STKaiti","Noto Serif SC","Noto Sans SC",serif}
+#inf{flex:1}#py{font-size:26px;font-weight:700;color:var(--ac)}#mn{font-size:20px}#sub{font-size:14px;color:var(--mu)}
+#st{font-size:14px;color:var(--mu);text-align:right}
+#wrap{flex:1;min-height:0;display:flex;justify-content:center;align-items:center}
+#box{position:relative;height:100%;max-width:100%;aspect-ratio:1;background:var(--pn);border:2px solid var(--ln);border-radius:16px;overflow:hidden}
+#box::before,#box::after{content:"";position:absolute;background:repeating-linear-gradient(var(--ln) 0 6px,transparent 6px 12px)}
+#box::before{left:50%;top:0;bottom:0;width:1px;background:repeating-linear-gradient(var(--ln) 0 6px,transparent 6px 12px)}
+#box::after{top:50%;left:0;right:0;height:1px;background:repeating-linear-gradient(90deg,var(--ln) 0 6px,transparent 6px 12px)}
+#gh{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(62vh,62vw);line-height:1;opacity:0;color:var(--tx);font-family:"KaiTi","STKaiti","Noto Serif SC","Noto Sans SC",serif;pointer-events:none}
+#gh.on{opacity:.13}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-index:2}
+#bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#bar button{flex:1 1 auto}
+.g{background:var(--ok);color:#fff;border-color:var(--ok)}.o{background:var(--rv);color:#fff;border-color:var(--rv)}
+#tip{font-size:13px;color:var(--mu);text-align:center}
+</style>
+</head>
+<body>
+<div id="side">
+ <div id="fl">
+  <select id="fs"><option value="all">Todos (254)</option><option value="base">Base (214)</option><option value="var">Variantes (40)</option></select>
+  <button id="rs">Reiniciar progreso</button>
+ </div>
+ <div id="grid"></div>
+</div>
+<div id="main">
+ <div id="top">
+  <button id="mb">☰</button>
+  <div id="big"></div>
+  <div id="inf"><div id="py"></div><div id="mn"></div><div id="sub"></div></div>
+  <div id="st"></div>
+ </div>
+ <div id="wrap"><div id="box"><div id="gh"></div><canvas id="cv"></canvas></div></div>
+ <div id="bar">
+  <button id="pv">◀ Anterior</button>
+  <button id="md">Modo: Copiar</button>
+  <button id="sh">👁 Mostrar</button>
+  <button id="cl">🗑 Borrar todo</button>
+  <button id="rw" class="o">↻ Repasar</button>
+  <button id="kn" class="g">✓ Lo sé</button>
+  <button id="nx">Siguiente ▶</button>
+  <button id="rd">🔀 Orden</button>
+ </div>
+ <div id="tip">✏️ El lápiz dibuja · 👆 El dedo borra (frota sobre lo que quieras quitar)</div>
+</div>
+<script>
+const RAW=`1|一 yī uno;丨 gǔn línea vertical;丶 zhǔ punto;丿 piě trazo izquierdo;乙 yǐ segundo;亅 jué gancho
+2|二 èr dos;亠 tóu tapa;人 rén persona;儿 ér piernas;入 rù entrar;八 bā ocho;冂 jiōng límites;冖 mì cubrir;冫 bīng hielo;几 jī mesa;凵 kǎn caja abierta;刀 dāo cuchillo;力 lì fuerza;勹 bāo envolver;匕 bǐ cuchara;匚 fāng caja;匸 xì ocultar;十 shí diez;卜 bǔ adivinar;卩 jié sello;厂 hàn acantilado;厶 sī privado;又 yòu de nuevo
+3|口 kǒu boca;囗 wéi recinto;土 tǔ tierra;士 shì erudito;夂 zhǐ ir;夊 suī ir despacio;夕 xī tarde;大 dà grande;女 nǚ mujer;子 zǐ hijo;宀 mián techo;寸 cùn pulgada;小 xiǎo pequeño;尢 wāng cojo;尸 shī cadáver;屮 chè brote;山 shān montaña;巛 chuān río;工 gōng trabajo;己 jǐ uno mismo;巾 jīn paño;干 gān seco;幺 yāo diminuto;广 yǎn cobertizo;廴 yǐn caminar largo;廾 gǒng dos manos;弋 yì tirar;弓 gōng arco;彐 jì cabeza de cerdo;彡 shān pelo;彳 chì paso
+4|心 xīn corazón;戈 gē lanza;戶 hù puerta;手 shǒu mano;支 zhī rama;攴 pū golpear;文 wén escritura;斗 dǒu cucharón;斤 jīn hacha;方 fāng cuadrado;无 wú sin;日 rì sol;曰 yuē decir;月 yuè luna;木 mù árbol;欠 qiàn bostezar;止 zhǐ detener;歹 dǎi muerte;殳 shū arma;毋 wú no;比 bǐ comparar;毛 máo pelo;氏 shì clan;气 qì aire;水 shuǐ agua;火 huǒ fuego;爪 zhǎo garra;父 fù padre;爻 yáo mezclar;爿 qiáng tablón;片 piàn rebanada;牙 yá colmillo;牛 niú vaca;犬 quǎn perro
+5|玄 xuán oscuro;玉 yù jade;瓜 guā melón;瓦 wǎ teja;甘 gān dulce;生 shēng nacer;用 yòng usar;田 tián campo;疋 pǐ rollo de tela;疒 nè enfermedad;癶 bō piernas abiertas;白 bái blanco;皮 pí piel;皿 mǐn plato;目 mù ojo;矛 máo lanza;矢 shǐ flecha;石 shí piedra;示 shì altar;禸 róu huella;禾 hé grano;穴 xué cueva;立 lì estar de pie
+6|竹 zhú bambú;米 mǐ arroz;糸 mì seda;缶 fǒu jarra;网 wǎng red;羊 yáng oveja;羽 yǔ pluma;老 lǎo viejo;而 ér y;耒 lěi arado;耳 ěr oreja;聿 yù pincel;肉 ròu carne;臣 chén ministro;自 zì uno mismo;至 zhì llegar;臼 jiù mortero;舌 shé lengua;舛 chuǎn opuesto;舟 zhōu barco;艮 gèn detenerse;色 sè color;艸 cǎo hierba;虍 hū tigre;虫 chóng insecto;血 xuè sangre;行 xíng caminar;衣 yī ropa;襾 xī cubrir
+7|見 jiàn ver;角 jiǎo cuerno;言 yán palabra;谷 gǔ valle;豆 dòu frijol;豕 shǐ cerdo;豸 zhì felino;貝 bèi concha;赤 chì rojo;走 zǒu caminar;足 zú pie;身 shēn cuerpo;車 chē carro;辛 xīn amargo;辰 chén mañana;辵 chuò caminar;邑 yì ciudad;酉 yǒu vino;釆 biàn distinguir;里 lǐ aldea
+8|金 jīn metal;長 cháng largo;門 mén puerta;阜 fù colina;隶 dài alcanzar;隹 zhuī pájaro corto;雨 yǔ lluvia;青 qīng azul;非 fēi no
+9|面 miàn cara;革 gé cuero;韋 wéi cuero curtido;韭 jiǔ puerro;音 yīn sonido;頁 yè página;風 fēng viento;飛 fēi volar;食 shí comer;首 shǒu cabeza;香 xiāng aroma
+10|馬 mǎ caballo;骨 gǔ hueso;高 gāo alto;髟 biāo cabello largo;鬥 dòu pelear;鬯 chàng vino ritual;鬲 lì caldero;鬼 guǐ fantasma
+11|魚 yú pez;鳥 niǎo pájaro;鹵 lǔ sal;鹿 lù ciervo;麥 mài trigo;麻 má cáñamo
+12|黃 huáng amarillo;黍 shǔ mijo;黑 hēi negro;黹 zhǐ bordar
+13|黽 mǐn rana;鼎 dǐng trípode;鼓 gǔ tambor;鼠 shǔ rata
+14|鼻 bí nariz;齊 qí igual
+15|齒 chǐ diente
+16|龍 lóng dragón;龜 guī tortuga
+17|龠 yuè flauta`;
+const V="亻人刂刀氵水忄心扌手犭犬艹艸辶辵阝阜阝邑礻示衤衣灬火牜牛罒网糹糸王玉月肉爫爪耂老攵攴讠言饣食钅金门門贝貝车車见見页頁马馬鱼魚鸟鳥麦麥齐齊龙龍齿齒龟龜长長风風韦韋";
+const A=[];
+RAW.split("\n").forEach(l=>{const[n,r]=l.split("|");r.split(";").forEach(e=>{const t=e.slice(2),s=t.indexOf(" ");A.push({c:e[0],py:t.slice(0,s),m:t.slice(s+1),n:+n})})});
+const va=Array.from(V);
+for(let i=0;i<va.length;i+=2){const p=A.find(x=>x.c===va[i+1]);A.push({c:va[i],py:p.py,m:p.m,n:p.n,v:p.c})}
+A.forEach((x,i)=>x.id=i);
+const $=id=>document.getElementById(id);
+let prog={};try{prog=JSON.parse(localStorage.getItem("rad_prog")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("rad_prog",JSON.stringify(prog))}catch(e){}};
+let L=[],ix=0,mode="copy",shown=true,rnd=false;
+function filt(){const f=$("fs").value;L=A.filter(x=>f==="all"||(f==="base"&&!x.v)||(f==="var"&&x.v));if(rnd)L=L.map(a=>[Math.random(),a]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);ix=0;build();load()}
+function build(){const g=$("grid");g.innerHTML="";L.forEach((x,i)=>{const d=document.createElement("div");d.textContent=x.c;d.dataset.i=i;d.className=prog[x.id]||"";d.onclick=()=>{ix=i;load()};g.appendChild(d)})}
+function load(){
+ const x=L[ix];if(!x)return;
+ shown=mode==="copy";clr();show();
+ $("py").textContent=x.py;$("mn").textContent=x.m;
+ $("sub").textContent=x.v?"Variante de "+x.v+" · "+x.n+" trazos (del radical)":x.n+" trazos";
+ $("gh").textContent=x.c;
+ [...$("grid").children].forEach((d,i)=>{d.classList.toggle("cur",i===ix);d.className=(prog[L[i].id]||"")+(i===ix?" cur":"")});
+ const c=$("grid").children[ix];if(c)c.scrollIntoView({block:"nearest"});
+ const ok=Object.values(prog).filter(v=>v==="ok").length;
+ $("st").textContent=(ix+1)+" / "+L.length+"  ·  ✓ "+ok+" / "+A.length;
+}
+function show(){const x=L[ix];$("gh").classList.toggle("on",shown);$("big").textContent=shown?x.c:"?";$("sh").textContent=shown?"🙈 Ocultar":"👁 Mostrar";$("md").textContent="Modo: "+(mode==="copy"?"Copiar":"Memoria")}
+const go=d=>{ix=(ix+d+L.length)%L.length;load()};
+const mark=s=>{prog[L[ix].id]=s;save();go(1)};
+$("nx").onclick=()=>go(1);$("pv").onclick=()=>go(-1);
+$("kn").onclick=()=>mark("ok");$("rw").onclick=()=>mark("rv");
+$("sh").onclick=()=>{shown=!shown;show()};
+$("md").onclick=()=>{mode=mode==="copy"?"rec":"copy";shown=mode==="copy";show()};
+$("rd").onclick=()=>{rnd=!rnd;$("rd").textContent=rnd?"🔀 Aleatorio":"🔀 Orden";filt()};
+$("fs").onchange=filt;
+$("rs").onclick=()=>{if(confirm("¿Borrar todo tu progreso?")){prog={};save();build();load()}};
+$("mb").onclick=()=>$("side").classList.toggle("hide");
+if(innerWidth<820)$("side").classList.add("hide");
+/* canvas */
+const cv=$("cv"),ctx=cv.getContext("2d");
+function clr(){ctx.clearRect(0,0,cv.width,cv.height)}
+$("cl").onclick=clr;
+function fit(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1,w=Math.round(r.width*d),h=Math.round(r.height*d);if(!w||(cv.width===w&&cv.height===h))return;const t=document.createElement("canvas");t.width=cv.width;t.height=cv.height;t.getContext("2d").drawImage(cv,0,0);cv.width=w;cv.height=h;if(t.width)ctx.drawImage(t,0,0,w,h)}
+new ResizeObserver(fit).observe(cv);addEventListener("orientationchange",()=>setTimeout(fit,200));
+let pid=null,er=false,last=null,penOn=false;
+const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+function seg(a,b,e){
+ const d=cv.width/cv.getBoundingClientRect().width;
+ ctx.globalCompositeOperation=er?"destination-out":"source-over";
+ ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue("--ink")||"#111";
+ const p=e.pressure>0?e.pressure:.5;
+ ctx.lineWidth=er?60*d:(e.pointerType==="pen"?2+p*6:5)*d;
+ ctx.lineCap=ctx.lineJoin="round";
+ ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+}
+cv.addEventListener("pointerdown",e=>{
+ e.preventDefault();
+ const t=e.pointerType;
+ if(t==="touch"&&penOn)return;
+ if(pid!==null&&t!=="pen")return;
+ if(t==="pen")penOn=true;
+ pid=e.pointerId;er=t==="touch";
+ try{cv.setPointerCapture(pid)}catch(x){}
+ last=pt(e);seg(last,last,e);
+});
+cv.addEventListener("pointermove",e=>{
+ if(e.pointerId!==pid)return;
+ e.preventDefault();
+ const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+ (ev.length?ev:[e]).forEach(q=>{const p=pt(q);seg(last,p,e);last=p});
+});
+const up=e=>{if(e.pointerType==="pen")penOn=false;if(e.pointerId===pid){pid=null;last=null}};
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+cv.addEventListener("contextmenu",e=>e.preventDefault());
+document.addEventListener("touchmove",e=>{if(e.target===cv)e.preventDefault()},{passive:false});
+filt();setTimeout(fit,50);
+</script>
+</body>
+</html>
